@@ -31,7 +31,7 @@ class VisualStudioRoutes(unittest.TestCase):
 
     def test_visual_page_and_every_script_use_exact_local_source_and_csp(self):
         html = (ROOT / "ai-visuals.html").read_text()
-        assets = re.findall(r'(?:src|href)="(/ai-visuals[^"#]+)"', html)
+        assets = re.findall(r'(?:src|href)="(/(?:ai-visuals|learning-level)[^"#]+)"', html)
         routes = [("/ai-visuals", "ai-visuals.html"), ("/ai-visuals.html", "ai-visuals.html")]
         routes += [(asset, asset[1:]) for asset in assets]
         for route, filename in routes:

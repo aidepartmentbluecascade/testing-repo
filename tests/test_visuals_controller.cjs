@@ -10,7 +10,7 @@ const MODEL_IDS=['tokenization','embeddings','neural-network','self-attention','
 
 // No browser is started. This harness drives the real controller event handlers;
 // model calculations are the actual foundation models and renderer calls are recorded.
-function harness(initialHash='#/quantization'){
+function harness(initialHash='#/quantization',withLevels=false){
   const elements=new Map(),windowListeners=new Map(),documentListeners=new Map(),frames=new Map(),renderers=[],clipboard=[];
   let frameId=0,timerId=0,document;
   class Element{
@@ -20,11 +20,13 @@ function harness(initialHash='#/quantization'){
     getAttribute(name){return this.attributes[name]??null;}
     focus(){document.activeElement=this;}
     matches(selector){return selector==='input[data-control]'?this.tagName==='INPUT'&&!!this.dataset.control:selector==='select[data-control]'?this.tagName==='SELECT'&&!!this.dataset.control:false;}
+    querySelectorAll(selector){return selector==='input[name="learning-level"]'?(this.radios??=['beginner','intermediate','advanced'].map(value=>({value,checked:false}))):[];}
+    querySelector(selector){return selector==='.learning-level-status'?get(this.id+'-status'):null;}
     closest(selector){return selector==='[data-step]'&&this.dataset.step!==undefined?this:null;}
   }
   const get=id=>{if(!elements.has(id))elements.set(id,new Element(id));return elements.get(id);};
   const cameraButtons=['left','right','up','down','in','out'].map(action=>{const e=new Element('camera-'+action,'BUTTON');e.dataset.camera=action;return e;});
-  document={hidden:false,activeElement:null,getElementById:get,querySelectorAll:selector=>selector==='[data-camera]'?cameraButtons:[],addEventListener(name,fn){const list=documentListeners.get(name)||[];list.push(fn);documentListeners.set(name,list);}};
+  document={hidden:false,documentElement:{dataset:{}},activeElement:null,getElementById:get,querySelectorAll:selector=>selector==='[data-camera]'?cameraButtons:[],addEventListener(name,fn){const list=documentListeners.get(name)||[];list.push(fn);documentListeners.set(name,list);}};
   get('play-speed').value='1';get('node-labels').value='all';get('model-search').value='';
   const location={hash:initialHash,get href(){return 'https://example.test/ai-visuals'+this.hash;}};
   class Renderer{
@@ -36,11 +38,13 @@ function harness(initialHash='#/quantization'){
     draw(){}
     dispose(){this.disposed=true;}
   }
-  const realById=new Map(foundationModels.map(m=>[m.id,m]));
+  const realModels=withLevels?[...foundationModels,...require('../ai-visuals-math.js').models,...require('../ai-visuals-systems.js').models]:foundationModels;
+  const realById=new Map(realModels.map(m=>[m.id,m]));
   const placeholder={group:'llm',subtitle:'Controller harness placeholder',description:'A placeholder for models unrelated to these state tests.',controls:[],related:[],sources:[],limitation:'Test fixture',compute:()=>({scene:{nodes:[{id:'one',label:'One',position:[0,0,0]}],edges:[]},steps:[{title:'Start',explain:'Start',active:['one']},{title:'End',explain:'End',active:['one']}],explore:[]})};
   const motion={matches:false,addEventListener(){}};
   const window={AIVisualModels:MODEL_IDS.map(id=>realById.get(id)||{...placeholder,id,title:id}),AIVisualCatalog:{topics:{}},AIVisualRenderer:Renderer,matchMedia:()=>motion,scrollTo(){},addEventListener(name,fn){const list=windowListeners.get(name)||[];list.push(fn);windowListeners.set(name,list);}};
   const sandbox={window,document,location,history:{replaceState(_state,_title,url){location.hash=String(url);}},navigator:{clipboard:{async writeText(text){clipboard.push(text);}}},URLSearchParams,FormData:class{constructor(form){this.form=form;}get(key){return this.form.formValues?.[key]??null;}},setTimeout(){return++timerId;},clearTimeout(){},requestAnimationFrame(fn){const id=++frameId;frames.set(id,fn);return id;},cancelAnimationFrame(id){frames.delete(id);},console};
+  if(withLevels){const memory=new Map();Object.assign(window,{AIVisualTeaching:require('../ai-visuals-teaching.js'),document,location,localStorage:{getItem:key=>memory.get(key)||null,setItem:(key,value)=>memory.set(key,value)}});vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../learning-level.js'),'utf8'),sandbox,{filename:'learning-level.js'});}
   vm.runInNewContext(source,sandbox,{filename:'ai-visuals.js'});
   async function event(el,type,extra={}){for(const fn of el.listeners.get(type)||[])await fn({target:el,preventDefault(){},...extra});}
   async function navigate(hash){location.hash=hash;for(const fn of windowListeners.get('hashchange')||[])await fn({});}
@@ -109,4 +113,39 @@ test('playback stops at the final stage and also stops when the document is hidd
   assert.equal(h.get('step-counter').textContent,'1 / 7','replay starts from the beginning');
   h.frame(time);h.document.hidden=true;await h.documentEvent('visibilitychange');
   assert.equal(h.frames.size,0);assert.equal(h.get('play-pause').textContent,'Play process');
+});
+
+
+test('skill-level changes replace explanations while keeping the actual simulation inputs and stage',async()=>{
+  const h=harness('#/neural-network',true);
+  assert.equal(h.param('level'),'beginner');
+  assert.equal(h.get('calculation-details').open,false);
+  assert.equal(h.get('step-metrics').hidden,true);
+  await h.click('step-next');await h.input('x1',0.5);
+  const beginner=h.get('step-explanation').innerHTML;
+  const before=h.renderers.at(-1).last.scene;
+  await h.event(h.get('visual-learning-level'),'change',{target:{name:'learning-level',value:'advanced'}});
+  assert.equal(h.param('level'),'advanced');
+  assert.match(h.get('related-lessons').innerHTML,/level=advanced/,'lesson links carry the new level');
+  assert.equal(h.param('step'),'1');assert.equal(h.param('v.x1'),'0.5');
+  assert.equal(h.get('calculation-details').open,true);
+  assert.equal(h.get('step-metrics').hidden,false);
+  assert.notEqual(h.get('step-explanation').innerHTML,beginner);
+  assert.equal(h.renderers.at(-1).last.scene,before,'changing reading level does not change the calculation');
+  await h.click('share-view');assert.match(h.clipboard.at(-1),/level=advanced/);
+});
+
+test('a shared Beginner view overrides an Advanced preference and shows each control only once',async()=>{
+  const h=harness('#/transformer?level=advanced&step=17',true);
+  await h.navigate('#/transformer?level=beginner&step=2&v.prompt=dog');
+  assert.equal(h.param('level'),'beginner');assert.equal(h.param('step'),'2');assert.equal(h.param('v.prompt'),'dog');
+  assert.equal(h.get('calculation-details').open,false);
+  assert.match(h.get('step-explanation').innerHTML,/What happens/);
+  for(const id of MODEL_IDS){
+    await h.navigate('#/'+id+'?level=beginner');
+    const ids=[...h.get('model-controls').innerHTML.matchAll(/ id="input-([^"]+)"/g)].map(m=>m[1]);
+    assert.equal(new Set(ids).size,ids.length,id+' controls must not duplicate');
+    assert.ok(ids.length>0,id+' has controls');
+    assert.equal(h.get('model-error').hidden,true,id+' rendered');
+  }
 });

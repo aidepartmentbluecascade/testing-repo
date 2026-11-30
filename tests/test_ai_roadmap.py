@@ -162,6 +162,10 @@ class PortalRouteTests(unittest.TestCase):
             ("/ai-roadmap.js", "ai-roadmap.js", "text/javascript"),
             ("/ai-roadmap-labs.js", "ai-roadmap-labs.js", "text/javascript"),
             ("/ai-roadmap-data.json", "ai-roadmap-data.json", "application/json"),
+            ("/ai-roadmap-levels-a.json", "ai-roadmap-levels-a.json", "application/json"),
+            ("/ai-roadmap-levels-b.json", "ai-roadmap-levels-b.json", "application/json"),
+            ("/learning-level.js", "learning-level.js", "text/javascript"),
+            ("/learning-level.css", "learning-level.css", "text/css"),
         ]
         for url, filename, mime in cases:
             with self.subTest(url=url), self.get(url) as response:
@@ -177,6 +181,10 @@ class PortalRouteTests(unittest.TestCase):
             self.assertIn("aiRoadmapCard", body)
             self.assertIn("aiRoadmapNav", body)
             self.assertIn("/ai-roadmap", body)
+            self.assertIn("aiLearningLevelHome", body)
+            self.assertIn('src="/learning-level.js"', body)
+            self.assertIn("script-src 'self'", response.headers["Content-Security-Policy"])
+            self.assertIn("style-src 'self'", response.headers["Content-Security-Policy"])
         for url in ("/day1", "/day2", "/day3", "/tableos", "/tableos-architecture", "/ai-backend", "/api/health"):
             with self.subTest(url=url), self.get(url) as response:
                 self.assertEqual(response.status, 200)

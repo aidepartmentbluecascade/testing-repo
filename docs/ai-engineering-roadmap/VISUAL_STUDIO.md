@@ -89,3 +89,7 @@ On 30 November 2026, 67 Node tests and 9 Python test methods passed. This includ
 Desktop browser checks opened all 18 models and their final stages; verified camera buttons, mouse drag, keyboard rotation, stage navigation, playback pause/advance, input recomputation, attention-mask changes and prediction feedback; and followed a roadmap lesson directly to its model. At a 390 px mobile viewport, the 375 px document body also had a 375 px scroll width, including a calculation-heavy final stage. The mobile model menu and component inspector worked.
 
 The final transformer browser check verified the attention-gradient tables, inference switching to 12 stages, training returning to 22 stages, and the default before/after loss (1.932618 to 1.810348). The same 22-stage result fit a 390 px mobile viewport without horizontal page overflow.
+
+## Explanations by learning level
+
+The visual studio now defaults to Beginner and shares a Beginner / Intermediate / Advanced preference with the roadmap. `ai-visuals-teaching.js` adds an authored explanation for every model stage, using the current calculation results. Each stage explains what happens, why, the current example, what to watch, and something to try. Beginner calculations and component details are optional. Level changes preserve the inputs and current stage, and shared URLs include the chosen level. See [Learning levels](LEARNING_LEVELS.md).

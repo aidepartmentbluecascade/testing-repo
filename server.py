@@ -20,6 +20,11 @@ import webbrowser
 ROOT = Path(__file__).resolve().parent
 MAX_BODY = 48 * 1024
 ROADMAP_FILES = {
+    "/learning-level.js": ("learning-level.js", "text/javascript; charset=utf-8"),
+    "/learning-level.css": ("learning-level.css", "text/css; charset=utf-8"),
+    "/ai-visuals-teaching.js": ("ai-visuals-teaching.js", "text/javascript; charset=utf-8"),
+    "/ai-roadmap-levels-a.json": ("ai-roadmap-levels-a.json", "application/json; charset=utf-8"),
+    "/ai-roadmap-levels-b.json": ("ai-roadmap-levels-b.json", "application/json; charset=utf-8"),
     "/ai-roadmap": ("ai-roadmap.html", "text/html; charset=utf-8"),
     "/ai-roadmap.html": ("ai-roadmap.html", "text/html; charset=utf-8"),
     "/ai-roadmap.css": ("ai-roadmap.css", "text/css; charset=utf-8"),
@@ -324,7 +329,7 @@ class PortalHandler(BaseHTTPRequestHandler):
             self.send_header("Cache-Control", "no-cache")
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("Referrer-Policy", "no-referrer")
-            self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
+            self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
             self.end_headers()
             self.wfile.write(body)
         elif path in {"/day1", "/day1.html", "/day2", "/day2.html", "/day3", "/day3.html", "/tableos", "/tableos.html", "/ai-backend", "/ai-backend-study.html", "/tableos-architecture", "/tableos-architecture.html"}:

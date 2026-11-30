@@ -1,3 +1,5 @@
+<link rel="stylesheet" href="/learning-level.css">
+<script src="/learning-level.js"></script>
 <script>
 (() => {
   function addRoadmapLinks() {
@@ -22,14 +24,35 @@
       card.id = 'aiRoadmapCard';
       card.href = '/ai-roadmap';
       card.style.cssText = 'display:block;padding:18px;border-radius:12px;background:#eef2ff;border:1px solid #bdc7ef;text-decoration:none;color:#263047';
-      card.innerHTML = '<strong>AI Engineering Roadmap</strong><p style="font-size:14px;color:#596782">8 areas · 160 concepts in your original order, with detailed lessons and practical examples.</p><span style="font-size:14px;font-weight:700;color:#494bc6">160 knowledge checks · 8 hands-on labs · Saved progress</span>';
+      card.innerHTML = '<strong>AI Engineering Roadmap</strong><p style="font-size:14px;color:#596782">8 areas · 160 concepts, each with Beginner, Intermediate, and Advanced explanations, examples, and practice.</p><span style="font-size:14px;font-weight:700;color:#494bc6">Choose your level · Follow worked examples · Save your progress</span>';
       grid.appendChild(card);
     }
     if (grid && !document.getElementById('aiVisualsCard')) {
       const card = document.createElement('a'); card.id = 'aiVisualsCard'; card.href = '/ai-visuals';
       card.style.cssText = 'display:block;padding:18px;border-radius:12px;background:#eaf4f6;border:1px solid #b8d9dc;text-decoration:none;color:#263047';
-      card.innerHTML = '<strong>AI Visual Studio · Interactive 3D</strong><p style="font-size:14px;color:#526d7a">See tokens, neural networks, forward and backward passes, transformers, attention, and production workflows.</p><span style="font-size:14px;font-weight:700;color:#246c72">18 models · Step through every process · Change inputs</span>';
+      card.innerHTML = '<strong>AI Visual Studio · Interactive 3D</strong><p style="font-size:14px;color:#526d7a">Understand tokens, attention, neural networks, and backend flows with plain explanations and examples that match your level.</p><span style="font-size:14px;font-weight:700;color:#246c72">18 models · Beginner to Advanced · Watch one step at a time</span>';
       grid.appendChild(card);
+    }
+    if (grid && window.LearningLevel) {
+      const updateLinks = level => {
+        const roadmap = document.getElementById('aiRoadmapCard');
+        const visuals = document.getElementById('aiVisualsCard');
+        if (roadmap) roadmap.href = '/ai-roadmap#/?level=' + level;
+        if (visuals) visuals.href = '/ai-visuals#/tokenization?level=' + level;
+      };
+      if (!document.getElementById('aiLearningLevelHome')) {
+        const levelHost = document.createElement('section');
+        levelHost.id = 'aiLearningLevelHome';
+        levelHost.setAttribute('aria-label', 'Learning level for the AI roadmap and visual studio');
+        levelHost.style.marginTop = '22px';
+        const heading = document.createElement('h3');
+        heading.textContent = 'Your level for the AI roadmap and 3D models';
+        levelHost.appendChild(heading);
+        const picker = document.createElement('div'); levelHost.appendChild(picker);
+        grid.insertAdjacentElement('afterend', levelHost);
+        window.LearningLevel.mount(picker, updateLinks);
+      }
+      updateLinks(window.LearningLevel.read());
     }
   }
   function init() {
