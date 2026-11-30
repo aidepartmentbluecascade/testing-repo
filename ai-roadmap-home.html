@@ -1,0 +1,34 @@
+<script>
+(() => {
+  function addRoadmapLinks() {
+    const nav = document.querySelector('#sidebar nav');
+    if (nav && !document.getElementById('aiRoadmapNav')) {
+      const link = document.createElement('a');
+      link.id = 'aiRoadmapNav';
+      link.className = 'navbtn';
+      link.href = '/ai-roadmap';
+      link.style.textDecoration = 'none';
+      link.textContent = 'AI Engineering · Roadmap';
+      nav.appendChild(link);
+    }
+    const grid = document.querySelector('#interviewBootcampCards div[style*="grid-template-columns"]');
+    if (grid && !document.getElementById('aiRoadmapCard')) {
+      const card = document.createElement('a');
+      card.id = 'aiRoadmapCard';
+      card.href = '/ai-roadmap';
+      card.style.cssText = 'display:block;padding:18px;border-radius:12px;background:#eef2ff;border:1px solid #bdc7ef;text-decoration:none;color:#263047';
+      card.innerHTML = '<strong>AI Engineering Roadmap</strong><p style="font-size:14px;color:#596782">8 areas · 160 concepts in your original order, with detailed lessons and practical examples.</p><span style="font-size:14px;font-weight:700;color:#494bc6">160 knowledge checks · 8 hands-on labs · Saved progress</span>';
+      grid.appendChild(card);
+    }
+  }
+  function init() {
+    const main = document.getElementById('main');
+    const sidebar = document.getElementById('sidebar');
+    if (main) new MutationObserver(addRoadmapLinks).observe(main, {childList: true, subtree: true});
+    if (sidebar) new MutationObserver(addRoadmapLinks).observe(sidebar, {childList: true, subtree: true});
+    addRoadmapLinks();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once: true});
+  else init();
+})();
+</script>

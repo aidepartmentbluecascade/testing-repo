@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive AI engineering course: eight areas, 160 concepts, worked examples, practice, quizzes and hands-on learning labs.">
+  <meta name="theme-color" content="#172444">
+  <title>AI Engineering Roadmap | Arslan's Learning Studio</title>
+  <link rel="stylesheet" href="/ai-roadmap.css">
+  <script src="/ai-roadmap-labs.js" defer></script>
+  <script src="/ai-roadmap.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to lesson content</a>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Arslan's Learning Studio home">
+      <span class="brand-mark" aria-hidden="true">a<span>i</span></span>
+      <span>Arslan's Learning Studio<small>AI Engineering Roadmap</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="quiet-link home-link" href="/">Portal home</a>
+      <button class="button subtle small" id="settings-button" type="button">Progress &amp; backup</button>
+      <button class="button small menu-toggle" id="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Course menu</button>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
+      <form id="search-form" role="search">
+        <label class="sr-only" for="course-search">Search all 160 concepts</label>
+        <div class="search-box"><span aria-hidden="true">⌕</span><input id="course-search" type="search" placeholder="Find a concept…" autocomplete="off"><kbd>/</kbd></div>
+      </form>
+      <nav class="main-nav" aria-label="Learning tools">
+        <a href="#/" data-route="overview">Roadmap overview</a>
+        <a href="#/review" data-route="review">My review queue <span id="review-count">0</span></a>
+        <a href="#/flashcards" data-route="flashcards">Recall cards</a>
+        <a href="#/labs/llm" data-route="labs">Hands-on labs <span>8</span></a>
+      </nav>
+      <div class="sidebar-label">YOUR EIGHT AREAS</div>
+      <nav id="area-nav" aria-label="Roadmap areas"><p class="muted">Loading your roadmap…</p></nav>
+      <div class="sidebar-footer"><span class="small-label">YOUR PROGRESS</span><strong id="side-progress-label">0 / 160 studied</strong><progress id="side-progress" max="160" value="0" aria-label="Topics marked studied"></progress><p>Progress stays in this browser.<br>Export a backup to move devices.</p></div>
+    </aside>
+    <div class="content-shell">
+      <div id="storage-warning" class="notice warning" role="status" hidden></div>
+      <main id="main" tabindex="-1"><div class="loading-state"><div class="loading-shape" aria-hidden="true"></div><h1>Your learning path is loading</h1><p>Preparing eight areas and 160 concepts.</p></div></main>
+      <footer class="page-footer"><span>Built for learning, one concept at a time.</span><span>Examples and labs are educational simulations. No paid API calls.</span></footer>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-head"><h2 id="settings-title">Your learning progress</h2><button class="button subtle small" type="button" data-action="close-settings">Close</button></div>
+    <p>Your notes, practice answers, bookmarks and quiz results are saved in this browser. They do not sync automatically between devices.</p>
+    <div class="settings-row"><div><h3>Take a backup</h3><p>Download your roadmap progress as a JSON file.</p></div><button class="button primary" type="button" data-action="export">Export progress</button></div>
+    <div class="settings-row"><div><h3>Restore a backup</h3><p>A validated import replaces this roadmap's progress. Your other portal courses are separate.</p></div><label class="button" for="import-file">Choose backup</label><input class="sr-only" type="file" id="import-file" accept="application/json,.json"></div>
+    <p id="import-status" role="status"></p>
+    <div class="settings-row"><div><h3>Start this roadmap again</h3><p>Export anything you want to keep before resetting.</p></div><button class="button danger" type="button" data-action="reset">Reset roadmap</button></div>
+  </dialog>
+  <noscript><p class="notice">Enable JavaScript to use the interactive course. The complete curriculum is also available as ai-roadmap-data.json in the repository.</p></noscript>
+</body>
+</html>

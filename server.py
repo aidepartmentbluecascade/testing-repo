@@ -19,6 +19,14 @@ import webbrowser
 
 ROOT = Path(__file__).resolve().parent
 MAX_BODY = 48 * 1024
+ROADMAP_FILES = {
+    "/ai-roadmap": ("ai-roadmap.html", "text/html; charset=utf-8"),
+    "/ai-roadmap.html": ("ai-roadmap.html", "text/html; charset=utf-8"),
+    "/ai-roadmap.css": ("ai-roadmap.css", "text/css; charset=utf-8"),
+    "/ai-roadmap.js": ("ai-roadmap.js", "text/javascript; charset=utf-8"),
+    "/ai-roadmap-labs.js": ("ai-roadmap-labs.js", "text/javascript; charset=utf-8"),
+    "/ai-roadmap-data.json": ("ai-roadmap-data.json", "application/json; charset=utf-8"),
+}
 INSTRUCTIONS = """You are a patient tutor for Muhammad Arslan's CV foundations workbook.
 Use supplied original excerpts and labelled expanded teaching entries as the factual basis.
 For definitions, always use one term per block in this exact style:
@@ -271,6 +279,18 @@ class PortalHandler(BaseHTTPRequestHandler):
         if path == "/api/health":
             self.send_json(200, {"aiAvailable": self.server.service.enabled,
                                  "model": self.server.service.model or None, "csrfToken": self.server.csrf_token})
+        elif path in ROADMAP_FILES:
+            filename, content_type = ROADMAP_FILES[path]
+            body = (ROOT / filename).read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Referrer-Policy", "no-referrer")
+            self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
+            self.end_headers()
+            self.wfile.write(body)
         elif path == "/tableos-study.json":
             body = (ROOT / "tableos-study.json").read_bytes()
             self.send_response(200)
@@ -288,6 +308,7 @@ class PortalHandler(BaseHTTPRequestHandler):
             body = body.replace(b"</body>", tableos_link + b"</body>")
             ai_study_link = ("<script>(function(){function add(){const nav=document.querySelector(\"#sidebar nav\");if(nav&&!document.getElementById(\"aiBackendStudyNav\")){const a=document.createElement(\"a\");a.id=\"aiBackendStudyNav\";a.className=\"navbtn\";a.style.textDecoration=\"none\";a.href=\"/ai-backend\";a.textContent=\"AI + Backend · Study Studio\";nav.appendChild(a)}const section=document.getElementById(\"interviewBootcampCards\");if(!section)return;const grid=section.querySelector('div[style*=\"grid-template-columns\"]');if(grid&&!document.getElementById(\"aiBackendStudyCard\")){const a=document.createElement(\"a\");a.id=\"aiBackendStudyCard\";a.href=\"/ai-backend\";a.style.cssText=\"display:block;padding:16px;border-radius:12px;background:white;border:1px solid #dfe3f3;text-decoration:none;color:#263047\";a.innerHTML='<strong>AI + Backend Interview Study Studio</strong><p style=\"font-size:13px;color:#697386\">Production backend, AI, RAG, agents, security and evaluations</p><span style=\"font-size:13px;font-weight:700;color:#4d5bd0\">Definitions · Flashcards · Quizzes · Mock interviews →</span>';const tableos=document.getElementById(\"tableosStudyCard\");if(tableos&&tableos.parentElement===grid)tableos.insertAdjacentElement(\"afterend\",a);else grid.appendChild(a)}}function init(){const sidebar=document.getElementById(\"sidebar\"),main=document.getElementById(\"main\");if(sidebar)new MutationObserver(add).observe(sidebar,{childList:true,subtree:true});if(main)new MutationObserver(add).observe(main,{childList:true});add()}if(document.readyState===\"loading\")document.addEventListener(\"DOMContentLoaded\",init,{once:true});else init()})();</script>").encode("utf-8")
             body = body.replace(b"</body>", ai_study_link + b"</body>")
+            body = body.replace(b"</body>", (ROOT / "ai-roadmap-home.html").read_bytes() + b"</body>")
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))

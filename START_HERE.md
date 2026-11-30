@@ -13,6 +13,22 @@ The homepage provides direct access to three day-based learning dashboards and a
 - **[TableOS Architecture Animation Lab](/tableos-architecture):** Follow three animated user workflows (record edit, attachment access and HubSpot mapping) through the UI, API, database, realtime, relay and workers. Includes 21 teaching steps with interactive knowledge checks, payload examples, clickable component explanations and self-review notes.
 - **[AI + Backend Interview Study Studio](/ai-backend):** Added from the uploaded standalone HTML. Includes 45 interview concepts across backend, security, operations, AI/RAG, agents, and evaluation; interactive definitions and examples, flashcards, quizzes, mock interviews, architecture lab, and local progress tracking.
 
+## AI Engineering Roadmap — eight areas, 160 concepts
+
+Open the **[live AI Engineering Roadmap](https://arslan-learning-studio.onrender.com/ai-roadmap)** from its homepage card or the portal sidebar. When running locally, use `http://127.0.0.1:8765/ai-roadmap`.
+
+The course preserves the supplied sequence: **LLM, RAG, AI Agents, Evals, AI System Design, AI Security, Deployment, Backend**. Every area has 20 concepts. Area names are the main headings and the original topic names are the lesson subheadings.
+
+Every concept includes a plain-English definition, detailed explanation, worked example, code or sample data, walkthrough, common mistakes, practice task with a revealable answer, a four-option knowledge check with feedback, takeaways, and primary-source references. The examples teach general engineering patterns; they are not claims about the deployed TableOS implementation.
+
+Use **Understand → Worked example → Practise → Knowledge check** within a lesson. Mark a concept studied when you are ready, bookmark it, or flag it for review. Missed and skipped quizzes appear in the review queue. Recall cards let you explain a concept before revealing its definition and example. Search covers all 160 lessons.
+
+Eight browser-only labs let you explore context budgets, vector ranking and retrieval metrics, agent approvals and execution limits, evaluation thresholds, hypothetical token costs, authorization, canary error rates, and idempotent retries. These are educational simulations: they do not call paid APIs, send messages, execute sample code, or operate real infrastructure.
+
+Progress, notes and practice answers autosave in this browser under a separate roadmap storage key. They do not sync between devices. Use **Progress & backup** to export or restore a validated JSON backup. Imports replace only the roadmap's progress. Written exercises and recall cards are self-assessed; quiz counts and studied counts are separate.
+
+Source files: `ai-roadmap.html`, `ai-roadmap.css`, `ai-roadmap.js`, `ai-roadmap-labs.js`, `ai-roadmap-data.json`, and the homepage link fragment `ai-roadmap-home.html`. Routes and asset types are explicitly allowlisted in `server.py`. See [the roadmap maintenance guide](docs/ai-engineering-roadmap/README.md) for the content schema and verification commands.
+
 ## Updating from the previous portal
 
 Read **UPDATE_GUIDE.md** first. Export a backup from the old portal before moving or replacing files, then import it through **Setup & backups** in this edition. Old-format backups are supported. Browser storage may differ between filenames, folders, browsers and server addresses.
