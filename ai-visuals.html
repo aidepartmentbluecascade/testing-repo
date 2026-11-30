@@ -7,11 +7,14 @@
   <meta name="theme-color" content="#172444">
   <title>AI Visual Studio | Arslan's Learning Studio</title>
   <link rel="stylesheet" href="/ai-visuals.css">
+  <link rel="stylesheet" href="/learning-level.css">
+  <script src="/learning-level.js" defer></script>
   <script src="/ai-visuals-links.js" defer></script>
   <script src="/ai-visuals-math.js" defer></script>
   <script src="/ai-visuals-foundations.js" defer></script>
   <script src="/ai-visuals-systems.js" defer></script>
   <script src="/ai-visuals-renderer.js" defer></script>
+  <script src="/ai-visuals-teaching.js" defer></script>
   <script src="/ai-visuals.js" defer></script>
 </head>
 <body>
@@ -28,8 +31,10 @@
       <div class="library-note"><strong>Change it. Trace it. Explain it.</strong><p>Every model has a step-by-step walkthrough, live calculations and a prediction to test.</p><a href="/ai-roadmap">Back to your 160 lessons</a></div>
     </aside>
     <main class="studio-main" id="visual-main" tabindex="-1">
+      <section id="visual-learning-level" aria-label="Learning level"></section>
       <div id="model-intro"><h1>Preparing your visual studio…</h1><p>Models run entirely in your browser.</p></div>
       <div id="model-workspace" hidden>
+        <section id="model-scenario" class="model-scenario"></section>
         <div class="studio-grid">
           <div class="visual-column">
             <section class="scene-panel" aria-label="Interactive three-dimensional model">
@@ -53,15 +58,15 @@
             <div class="stage-position"><span id="stage-area" class="eyebrow">CURRENT STAGE</span><span id="stage-number" class="stage-number">01</span></div>
             <h2 id="step-title" tabindex="-1"></h2>
             <div id="step-explanation"></div>
-            <p id="step-formula" class="formula" hidden></p>
             <div id="step-metrics" class="metrics-grid"></div>
-            <details class="step-map" open><summary>Jump to a stage</summary><ol id="step-list"></ol></details>
+            <details class="step-map" id="step-map" open><summary>Jump to a stage</summary><ol id="step-list"></ol></details>
           </aside>
         </div>
         <div class="detail-grid">
-          <section class="calculation-panel" aria-labelledby="calculation-heading"><span class="eyebrow">FOLLOW THE NUMBERS</span><h2 id="calculation-heading">Inside this step</h2><div id="step-tables"></div><p class="muted small">Values may be rounded for display. Calculations use the unrounded values.</p></section>
-          <section class="inspector-panel" aria-labelledby="inspector-heading"><span class="eyebrow">LOOK CLOSER</span><h2 id="inspector-heading">Component inspector</h2><label for="node-picker">Choose a component</label><select id="node-picker"></select><div id="node-detail"></div><details class="connection-details"><summary>Connections at this step</summary><div id="edge-details"></div></details></section>
+          <section class="calculation-panel" aria-label="Calculations"><details id="calculation-details"><summary id="calculation-heading">Show the numbers (optional)</summary><p class="optional-note">You can understand the main idea first, then come back to these calculations.</p><p id="step-formula" class="formula" hidden></p><div id="step-tables"></div><p class="muted small">Values may be rounded for display. Calculations use the unrounded values.</p></details></section>
+          <section class="inspector-panel" aria-label="Component inspector"><details id="inspector-details"><summary id="inspector-heading">Explore a component (optional)</summary><label for="node-picker">Choose a component</label><select id="node-picker"></select><div id="node-detail"></div><details class="connection-details"><summary>Connections at this step</summary><div id="edge-details"></div></details></details></section>
         </div>
+        <section id="visual-glossary" class="plain-terms"></section>
         <div class="learning-grid">
           <section class="explore-panel"><span class="eyebrow">TRY IT YOURSELF</span><h2>Make a prediction first</h2><ol id="explore-prompts"></ol></section>
           <section class="challenge-panel" aria-labelledby="challenge-heading"><span class="eyebrow">CHECK THE IDEA</span><h2 id="challenge-heading">Can you explain the result?</h2><form id="prediction-form"></form><div id="prediction-feedback" role="status" aria-live="polite" hidden></div></section>

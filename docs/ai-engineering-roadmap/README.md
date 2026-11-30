@@ -6,7 +6,7 @@ The course uses the user's original eight area headings and 160 topic subheading
 
 ## Learning experience
 
-Each lesson contains a definition; three explanatory paragraphs; a worked scenario with code or sample data and a walkthrough; common mistakes; a written practice task and revealable answer; one four-option knowledge check with immediate feedback and retry; takeaways; and primary documentation or research references.
+Each of the 160 concepts has Beginner, Intermediate, and Advanced variants, with its own definition, explanation, glossary, worked example, practice hint and solution, knowledge check, and takeaways. Worked examples advance one step at a time; code is optional in Beginner mode. Primary documentation and research references come from the base curriculum. See [Learning levels](LEARNING_LEVELS.md) for the teaching approach and progress compatibility.
 
 The interface provides area navigation, deep links, full-curriculum search, previous/next lessons, bookmarks, a review queue, recall cards, resume position, notes and practice drafts. Studied status is a user choice. Quiz results record first-attempt correctness and latest correctness separately. Skips do not count as wrong answers. Written practice is self-assessed.
 
@@ -22,7 +22,9 @@ The page uses vanilla JavaScript and CSS and the existing Python standard-librar
 | `ai-roadmap.css` | Responsive layout, lesson and lab styling, reduced-motion support |
 | `ai-roadmap.js` | Curriculum navigation, quizzes, review, recall, local progress |
 | `ai-roadmap-labs.js` | The eight local teaching experiments |
-| `ai-roadmap-data.json` | Complete curriculum and source links |
+| `ai-roadmap-data.json` | Original topic identities, area structure, base curriculum and source links |
+| `ai-roadmap-levels-a.json`, `ai-roadmap-levels-b.json` | All 160 concepts at three learning levels |
+| `learning-level.js`, `learning-level.css` | Shared, persistent level selector |
 | `ai-roadmap-home.html` | Homepage card and sidebar link injected by the existing server |
 | `tests/test_ai_roadmap.py` | Topic-order/schema, route and integration checks |
 | `tests/test_roadmap_labs.cjs` | Lab calculations, boundaries and action gates |
@@ -40,7 +42,7 @@ Keep topic IDs stable: progress and deep links use `area-id/topic-id`. Update th
 
 ## Browser-local data
 
-Storage key: `arslan-ai-engineering-roadmap-v1`. Only this key is modified by the new course. Progress is local to the browser/origin; it is not account storage and does not automatically sync across devices. Notes and written answers autosave, and a visible warning appears if persistence fails.
+Progress key: `arslan-ai-engineering-roadmap-v1`. Learning preference: `arslan-learning-level-v1`. The roadmap stores per-level answers and practice drafts while keeping notes and bookmarks shared by concept. Progress is local to the browser/origin; it is not account storage and does not automatically sync across devices. Notes and written answers autosave, and a visible warning appears if persistence fails.
 
 Exports use the format `arslan-ai-roadmap-progress` and contain notes and practice responses. Imports validate all topic keys, arrays, string lengths, answer bounds and schema version; unknown topics and malformed data are rejected. Import and reset ask for explicit confirmation in the UI because they replace the learner's progress. Restoring this course does not replace other courses' progress.
 
@@ -53,7 +55,7 @@ python -m unittest discover -s tests -p 'test_ai_roadmap.py' -v
 node --check ai-roadmap.js
 node --check ai-roadmap-labs.js
 node --test tests/test_roadmap_labs.cjs
-node --test tests/test_roadmap_progress.cjs
+node --test tests/test_roadmap_progress.cjs tests/test_learning_levels.cjs
 python server.py --no-browser
 ```
 

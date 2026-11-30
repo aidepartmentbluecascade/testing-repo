@@ -21,7 +21,7 @@ Rotate or zoom the 3D scene, use Front view for a flat projection, step forward 
 
 Start with Tokenization, Embeddings in 3D, Neural network: forward and backward, Self-attention, and Inside a transformer block. The other models cover sampling, KV cache, LoRA, quantization, distillation, RAG, agents, MCP, evaluation, routing/cache, security, deployment, and the backend request lifecycle.
 
-These models run locally in the browser and require no API key. Copy this view preserves model inputs and stage in the URL. The roadmap's original 160 concepts, notes, progress and quizzes remain in the existing course.
+These models run locally in the browser and require no API key. Choose Beginner, Intermediate, or Advanced above the model. Beginner explanations begin with a concrete story and keep calculations optional. Copy this view preserves the learning level, model inputs, and stage in the URL.
 
 See `docs/ai-engineering-roadmap/VISUAL_STUDIO.md` for model architecture, source generation and validation.
 
@@ -177,3 +177,17 @@ These references concern the optional API integration, not replacements for the 
 - API data controls: https://platform.openai.com/docs/guides/your-data
 
 No paid external API request was made while assembling this portal. UI and backend tests use local content and mocked provider responses.
+
+## Choose how you want to learn
+
+The AI roadmap, eight area labs, and 18 visual models now offer **Beginner, Intermediate, and Advanced** explanations. A new learner starts at Beginner. The choice is remembered across the roadmap and visual studio.
+
+- **Beginner:** plain definitions, a small familiar story, necessary vocabulary, guided example steps, and an easy practice check. Code and calculation tables are optional.
+- **Intermediate:** implementation steps, practical data or numbers, and questions about how the mechanism works.
+- **Advanced:** the detailed calculations, assumptions, edge cases, and design decisions.
+
+All 160 concepts have distinct content and knowledge checks at each level. The Worked example tab lets you move through one step at a time, then inspect the result. Practice hints are available before the worked answer.
+
+Notes, bookmarks, and studied marks stay with each concept. New quiz results and written practice drafts are separate for each level. Previous course quiz history and drafts are retained, and a progress backup includes every level.
+
+Content and maintenance details: [Learning levels](docs/ai-engineering-roadmap/LEARNING_LEVELS.md).

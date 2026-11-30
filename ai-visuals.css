@@ -9,3 +9,16 @@
 
 /* Keep the current explanation close to playback on stacked layouts. */
 @media(max-width:1250px){.studio-grid>.visual-column{display:contents}.studio-grid .scene-panel{order:0}.studio-grid .transport-panel{order:1;margin-top:0}.studio-grid>.walkthrough-panel{order:2}.studio-grid .input-panel{order:3;margin-top:0}}
+
+/* Teach one operation at a time, with optional detail at every level. */
+.model-scenario{padding:20px 23px;border:1px solid #c8deeb;background:#edf6fa;border-radius:12px;margin:0 0 23px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(210px,1fr);gap:24px}
+.model-scenario h2{font-size:1.1rem;margin:5px 0 8px}.model-scenario p{font-size:1rem;line-height:1.75;margin:0;color:#3b526b}.model-scenario .scenario-goal{border-left:1px solid #c8dbe7;padding-left:24px}.model-scenario strong{display:block;margin-bottom:7px;font-size:.875rem;color:#3b5d78}
+.teaching-block{margin-bottom:18px}.teaching-block h3{font-size:.875rem;letter-spacing:0;color:#4a5590;margin:0 0 6px}.teaching-block p{font-size:1rem;line-height:1.75;color:#334762;margin:0}.teaching-example{padding:15px;background:#f0f7f4;border-left:3px solid #74b49a;border-radius:0 8px 8px 0}.teaching-example h3{color:#2d6a54}.teaching-watch{padding:13px;background:#f2f4fc;border-radius:8px}.teaching-try{font-size:1rem;border-top:1px solid #dce3ef;padding-top:15px}
+.calculation-panel>details>summary,.inspector-panel>details>summary{font-size:1rem;font-weight:700;color:#354a73;cursor:pointer;line-height:1.6}.calculation-panel>details[open]>summary,.inspector-panel>details[open]>summary{margin-bottom:18px}.optional-note{font-size:1rem;color:#52627a;line-height:1.7}.input-control label,.input-control select,.input-help,.walkthrough-panel p{font-size:1rem}.input-control .input-help{font-size:.875rem}.advanced-inputs{grid-column:1/-1;border-top:1px solid #dce3ee;padding-top:15px}.advanced-inputs>summary{font-size:1rem;font-weight:650;color:#4d5b80;margin-bottom:14px;cursor:pointer}.advanced-inputs .controls-grid{margin-top:20px}
+.plain-terms#visual-glossary{margin:24px 0}.plain-terms#visual-glossary dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.model-intro-row .level-badge{margin-top:13px}.walkthrough-panel #step-explanation{min-width:0}.learning-level-picker p{line-height:1.6}.stage-map-note{font-size:.875rem;color:#61718b}
+@media(min-width:1251px){.studio-grid{grid-template-columns:minmax(0,1fr) minmax(340px,390px)}}
+@media(max-width:1250px){.walkthrough-panel{display:block}.walkthrough-panel>.metrics-grid{margin-top:18px}.walkthrough-panel>.step-map{margin-top:20px}}
+@media(max-width:900px){.model-scenario{grid-template-columns:1fr;gap:17px}.model-scenario .scenario-goal{padding:15px 0 0;border-left:0;border-top:1px solid #c8dbe7}.plain-terms#visual-glossary dl{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.model-scenario{padding:18px}.plain-terms#visual-glossary dl{grid-template-columns:1fr}.teaching-block p{font-size:1rem}.walkthrough-panel{padding:19px}.model-intro-row p{font-size:1rem}.scene-hint{font-size:.875rem}.step-map button{font-size:.875rem}}
+
+.scene-tools button,.scene-tools select,.scene-hint{font-size:.875rem}.scene-tools button{min-height:40px}

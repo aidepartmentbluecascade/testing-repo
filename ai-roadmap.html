@@ -7,6 +7,8 @@
   <meta name="theme-color" content="#172444">
   <title>AI Engineering Roadmap | Arslan's Learning Studio</title>
   <link rel="stylesheet" href="/ai-roadmap.css">
+  <link rel="stylesheet" href="/learning-level.css">
+  <script src="/learning-level.js" defer></script>
   <script src="/ai-visuals-links.js" defer></script>
   <script src="/ai-roadmap-labs.js" defer></script>
   <script src="/ai-roadmap.js" defer></script>
@@ -43,6 +45,7 @@
     </aside>
     <div class="content-shell">
       <div id="storage-warning" class="notice warning" role="status" hidden></div>
+      <section id="roadmap-learning-level" class="roadmap-level-host" aria-label="Learning level"></section>
       <main id="main" tabindex="-1"><div class="loading-state"><div class="loading-shape" aria-hidden="true"></div><h1>Your learning path is loading</h1><p>Preparing eight areas and 160 concepts.</p></div></main>
       <footer class="page-footer"><span>Built for learning, one concept at a time.</span><span>Examples and labs are educational simulations. No paid API calls.</span></footer>
     </div>
@@ -50,7 +53,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   <dialog id="settings-dialog" aria-labelledby="settings-title">
     <div class="dialog-head"><h2 id="settings-title">Your learning progress</h2><button class="button subtle small" type="button" data-action="close-settings">Close</button></div>
-    <p>Your notes, practice answers, bookmarks and quiz results are saved in this browser. They do not sync automatically between devices.</p>
+    <p>Your notes and bookmarks are shared across levels. Each level has its own practice drafts and quiz results. Your earlier progress is kept in backups. Everything is saved in this browser; export a backup to move devices.</p>
     <div class="settings-row"><div><h3>Take a backup</h3><p>Download your roadmap progress as a JSON file.</p></div><button class="button primary" type="button" data-action="export">Export progress</button></div>
     <div class="settings-row"><div><h3>Restore a backup</h3><p>A validated import replaces this roadmap's progress. Your other portal courses are separate.</p></div><label class="button" for="import-file">Choose backup</label><input class="sr-only" type="file" id="import-file" accept="application/json,.json"></div>
     <p id="import-status" role="status"></p>
