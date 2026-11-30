@@ -13,6 +13,18 @@ The homepage provides direct access to three day-based learning dashboards and a
 - **[TableOS Architecture Animation Lab](/tableos-architecture):** Follow three animated user workflows (record edit, attachment access and HubSpot mapping) through the UI, API, database, realtime, relay and workers. Includes 21 teaching steps with interactive knowledge checks, payload examples, clickable component explanations and self-review notes.
 - **[AI + Backend Interview Study Studio](/ai-backend):** Added from the uploaded standalone HTML. Includes 45 interview concepts across backend, security, operations, AI/RAG, agents, and evaluation; interactive definitions and examples, flashcards, quizzes, mock interviews, architecture lab, and local progress tracking.
 
+## Interactive AI Visual Studio
+
+Open **[AI Visual Studio](https://arslan-learning-studio.onrender.com/ai-visuals)** from the homepage, the roadmap navigation, or a relevant lesson's visual-model links. It provides 18 models connected to 100 existing roadmap topics across all eight areas.
+
+Rotate or zoom the 3D scene, use Front view for a flat projection, step forward or backward, play the process, and adjust inputs to recompute the example. Select a component to inspect it. Every stage has a written explanation and, where relevant, exact calculation tables. Each model includes prediction practice, suggested experiments, assumptions, and primary-source links.
+
+Start with Tokenization, Embeddings in 3D, Neural network: forward and backward, Self-attention, and Inside a transformer block. The other models cover sampling, KV cache, LoRA, quantization, distillation, RAG, agents, MCP, evaluation, routing/cache, security, deployment, and the backend request lifecycle.
+
+These models run locally in the browser and require no API key. Copy this view preserves model inputs and stage in the URL. The roadmap's original 160 concepts, notes, progress and quizzes remain in the existing course.
+
+See `docs/ai-engineering-roadmap/VISUAL_STUDIO.md` for model architecture, source generation and validation.
+
 ## AI Engineering Roadmap — eight areas, 160 concepts
 
 Open the **[live AI Engineering Roadmap](https://arslan-learning-studio.onrender.com/ai-roadmap)** from its homepage card or the portal sidebar. When running locally, use `http://127.0.0.1:8765/ai-roadmap`.

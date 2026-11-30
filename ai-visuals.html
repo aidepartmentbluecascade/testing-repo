@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore AI engineering in interactive 3D: tokens, neural networks, backpropagation, transformers, attention and production workflows. Change inputs and follow every stage.">
+  <meta name="theme-color" content="#172444">
+  <title>AI Visual Studio | Arslan's Learning Studio</title>
+  <link rel="stylesheet" href="/ai-visuals.css">
+  <script src="/ai-visuals-links.js" defer></script>
+  <script src="/ai-visuals-math.js" defer></script>
+  <script src="/ai-visuals-foundations.js" defer></script>
+  <script src="/ai-visuals-systems.js" defer></script>
+  <script src="/ai-visuals-renderer.js" defer></script>
+  <script src="/ai-visuals.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#visual-main">Skip to visualization</a>
+  <header class="studio-header">
+    <a class="studio-brand" href="/" aria-label="Arslan's Learning Studio home"><span class="brand-icon" aria-hidden="true">a<span>i</span></span><span>Arslan's Learning Studio<small>AI Visual Studio</small></span></a>
+    <div class="header-actions"><a href="/ai-roadmap" class="quiet-link">Your roadmap</a><button type="button" id="share-view" class="button small">Copy this view</button><button type="button" id="library-toggle" class="button small mobile-toggle" aria-controls="model-library" aria-expanded="false">Models</button></div>
+  </header>
+  <div class="studio-workspace">
+    <aside class="model-library" id="model-library" aria-label="Interactive model library">
+      <div class="library-heading"><span class="eyebrow">EXPLORE THE MECHANICS</span><h2>Model library <span id="model-count">18</span></h2></div>
+      <label class="sr-only" for="model-search">Find a visual model</label><input id="model-search" class="model-search" type="search" placeholder="Find a process…" autocomplete="off">
+      <nav id="model-nav" aria-label="Visual models"><p>Loading models…</p></nav>
+      <div class="library-note"><strong>Change it. Trace it. Explain it.</strong><p>Every model has a step-by-step walkthrough, live calculations and a prediction to test.</p><a href="/ai-roadmap">Back to your 160 lessons</a></div>
+    </aside>
+    <main class="studio-main" id="visual-main" tabindex="-1">
+      <div id="model-intro"><h1>Preparing your visual studio…</h1><p>Models run entirely in your browser.</p></div>
+      <div id="model-workspace" hidden>
+        <div class="studio-grid">
+          <div class="visual-column">
+            <section class="scene-panel" aria-label="Interactive three-dimensional model">
+              <div class="scene-heading"><span><span class="cube-mark" aria-hidden="true">◇</span> <strong id="view-mode-label">3D process view</strong></span><span id="scene-step-label" class="scene-chip">Step 1</span></div>
+              <canvas id="scene-canvas" tabindex="0" role="img" aria-label="Rotatable process model. Use the component selector and calculation tables for a text alternative.">Your browser does not support canvas. Every stage, component and calculation is also available in the text panels below.</canvas>
+              <div id="canvas-fallback" class="canvas-fallback" hidden><strong>The drawing view is unavailable.</strong><p>You can still step through every explanation, inspect components, and change the calculations below.</p></div>
+              <div class="scene-tools" aria-label="Camera controls">
+                <div class="camera-buttons"><button type="button" data-camera="left" aria-label="Rotate left">Left</button><button type="button" data-camera="right" aria-label="Rotate right">Right</button><button type="button" data-camera="up" aria-label="Tilt up">Up</button><button type="button" data-camera="down" aria-label="Tilt down">Down</button><button type="button" data-camera="in" aria-label="Zoom in">+</button><button type="button" data-camera="out" aria-label="Zoom out">−</button></div>
+                <div class="view-buttons"><button type="button" id="flat-view" aria-pressed="false">Front view</button><button type="button" id="reset-camera">Reset view</button><label for="node-labels" class="sr-only">Node labels</label><select id="node-labels"><option value="auto">Smart labels</option><option value="all">All labels</option><option value="active">Active labels</option></select></div>
+              </div>
+              <p class="scene-hint">Drag to rotate · Select a node to inspect · Focus the model and use arrow keys or + / −</p>
+            </section>
+            <section class="transport-panel" aria-label="Process playback">
+              <div class="transport-actions"><button type="button" id="step-prev" class="button">Previous</button><button type="button" id="play-pause" class="button primary" aria-pressed="false">Play process</button><button type="button" id="step-next" class="button">Next step</button><label class="speed-label" for="play-speed">Speed<select id="play-speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div>
+              <div class="timeline-row"><label for="step-scrubber">Process stage</label><input type="range" id="step-scrubber" min="0" max="10" value="0" step="1"><output for="step-scrubber" id="step-counter">1 / 11</output></div>
+              <p id="motion-note" class="muted small" hidden>Reduced motion is on. Playback changes stages without moving particles.</p>
+            </section>
+            <section class="input-panel" aria-labelledby="inputs-heading"><div class="section-heading"><div><span class="eyebrow">MAKE A CHANGE</span><h2 id="inputs-heading">Experiment with the inputs</h2></div><button type="button" id="reset-inputs" class="button small">Reset inputs</button></div><div id="model-controls" class="controls-grid"></div></section>
+          </div>
+          <aside class="walkthrough-panel" aria-label="Current process stage">
+            <div class="stage-position"><span id="stage-area" class="eyebrow">CURRENT STAGE</span><span id="stage-number" class="stage-number">01</span></div>
+            <h2 id="step-title" tabindex="-1"></h2>
+            <div id="step-explanation"></div>
+            <p id="step-formula" class="formula" hidden></p>
+            <div id="step-metrics" class="metrics-grid"></div>
+            <details class="step-map" open><summary>Jump to a stage</summary><ol id="step-list"></ol></details>
+          </aside>
+        </div>
+        <div class="detail-grid">
+          <section class="calculation-panel" aria-labelledby="calculation-heading"><span class="eyebrow">FOLLOW THE NUMBERS</span><h2 id="calculation-heading">Inside this step</h2><div id="step-tables"></div><p class="muted small">Values may be rounded for display. Calculations use the unrounded values.</p></section>
+          <section class="inspector-panel" aria-labelledby="inspector-heading"><span class="eyebrow">LOOK CLOSER</span><h2 id="inspector-heading">Component inspector</h2><label for="node-picker">Choose a component</label><select id="node-picker"></select><div id="node-detail"></div><details class="connection-details"><summary>Connections at this step</summary><div id="edge-details"></div></details></section>
+        </div>
+        <div class="learning-grid">
+          <section class="explore-panel"><span class="eyebrow">TRY IT YOURSELF</span><h2>Make a prediction first</h2><ol id="explore-prompts"></ol></section>
+          <section class="challenge-panel" aria-labelledby="challenge-heading"><span class="eyebrow">CHECK THE IDEA</span><h2 id="challenge-heading">Can you explain the result?</h2><form id="prediction-form"></form><div id="prediction-feedback" role="status" aria-live="polite" hidden></div></section>
+        </div>
+        <section class="scope-panel"><div><h2>What this model represents</h2><p id="model-limitation"></p><p>Depth separates components and process lanes. The scene is a teaching layout, not the physical shape of a neural network or a claim about your deployed TableOS system.</p></div><div><h2>Connect it to the roadmap</h2><div id="related-lessons" class="lesson-links"></div></div></section>
+        <details class="sources-panel"><summary>Documentation and research behind this model</summary><ul id="model-sources"></ul></details>
+      </div>
+      <div id="model-error" class="error-panel" role="alert" hidden></div>
+      <footer class="studio-footer"><span>Understand the mechanism, one stage at a time.</span><span>Local educational models · No paid API calls</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="visual-toast" role="status" aria-live="polite" hidden></div>
+  <noscript><p class="error-panel">Enable JavaScript to use the models. The detailed text lessons remain available in the repository's ai-roadmap-data.json file.</p></noscript>
+</body>
+</html>
