@@ -26,6 +26,15 @@ ROADMAP_FILES = {
     "/ai-roadmap.js": ("ai-roadmap.js", "text/javascript; charset=utf-8"),
     "/ai-roadmap-labs.js": ("ai-roadmap-labs.js", "text/javascript; charset=utf-8"),
     "/ai-roadmap-data.json": ("ai-roadmap-data.json", "application/json; charset=utf-8"),
+    "/ai-visuals": ("ai-visuals.html", "text/html; charset=utf-8"),
+    "/ai-visuals.html": ("ai-visuals.html", "text/html; charset=utf-8"),
+    "/ai-visuals.css": ("ai-visuals.css", "text/css; charset=utf-8"),
+    "/ai-visuals.js": ("ai-visuals.js", "text/javascript; charset=utf-8"),
+    "/ai-visuals-renderer.js": ("ai-visuals-renderer.js", "text/javascript; charset=utf-8"),
+    "/ai-visuals-links.js": ("ai-visuals-links.js", "text/javascript; charset=utf-8"),
+    "/ai-visuals-math.js": ("ai-visuals-math.js", "text/javascript; charset=utf-8"),
+    "/ai-visuals-foundations.js": ("ai-visuals-foundations.js", "text/javascript; charset=utf-8"),
+    "/ai-visuals-systems.js": ("ai-visuals-systems.js", "text/javascript; charset=utf-8"),
 }
 INSTRUCTIONS = """You are a patient tutor for Muhammad Arslan's CV foundations workbook.
 Use supplied original excerpts and labelled expanded teaching entries as the factual basis.
